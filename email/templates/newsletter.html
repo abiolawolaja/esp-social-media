@@ -6,113 +6,161 @@
 <meta name="x-apple-disable-message-reformatting">
 <title>*|MC:SUBJECT|*</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
-  body { margin:0; padding:0; background:#EEF2F8; }
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  body { margin:0; padding:0; background:#EEF1FD; }
   table { border-collapse:collapse; }
   img { border:0; display:block; max-width:100%; height:auto; }
   a { color:#1B4DB1; }
-  .font { font-family:'Inter', Arial, Helvetica, sans-serif; }
+  /* Button hover: lifts, deepens and slides the arrow. Apps without hover just show the normal button. */
+  .btn-pill { transition:background-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+  .btn-arrow { transition:padding .2s ease; }
+  .btn-pill:hover { background-color:#123375 !important; box-shadow:0 16px 30px rgba(18,51,117,0.45) !important; transform:translateY(-3px); }
+  .btn-pill:hover .btn-arrow { padding-left:16px !important; padding-right:0 !important; }
+  @media (prefers-reduced-motion:reduce) { .btn-pill, .btn-arrow { transition:none !important; } .btn-pill:hover { transform:none !important; } }
   @media only screen and (max-width:620px) {
     .container { width:100% !important; }
+    .outer { padding:12px 8px !important; }
     .px { padding-left:24px !important; padding-right:24px !important; }
-    .col { display:block !important; width:100% !important; }
+    .col { display:block !important; width:100% !important; box-sizing:border-box; }
     .col-gap { padding:0 0 16px 0 !important; }
-    .h1 { font-size:26px !important; line-height:32px !important; }
+    .col-last { padding:0 !important; }
+    .stage { padding:14px 0 0 0 !important; }
+    .abi { width:132px !important; }
+    .abi-img { width:132px !important; }
+    .puffs { width:16px !important; padding-bottom:92px !important; }
+    .cloud { padding:13px 16px 17px 16px !important; }
+    .cloud-top { padding:11px 16px 10px 16px !important; font-size:11px !important; }
+    .cloud-h { font-size:21px !important; line-height:26px !important; }
+    .cloud-p { font-size:14px !important; line-height:20px !important; }
+    .btn { width:100% !important; }
+    .tag { display:none !important; }
   }
 </style>
 </head>
-<body style="margin:0; padding:0; background:#EEF2F8;">
+<body style="margin:0; padding:0; background:#EEF1FD;">
 <!-- Preview text (shows in the inbox next to the subject line) -->
 <div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">*|MC_PREVIEW_TEXT|*</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#EEF1FD" style="background-color:#EEF1FD; background-image:url('https://raw.githubusercontent.com/abiolawolaja/esp-social-media/main/email/assets/ai-pattern.png'); background-size:176px 154px; background-repeat:repeat;">
+<tr><td class="outer" align="center" style="padding:32px 12px;">
+  <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" style="width:600px; border-collapse:separate;">
 
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EEF2F8;">
-<tr><td align="center" style="padding:24px 12px;">
-
-  <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" style="width:600px; background:#FFFFFF; border-radius:12px; overflow:hidden;">
-
-    <!-- HEADER -->
+    <!-- LOGO BAR -->
     <tr>
-      <td class="px font" style="background:#FFFFFF; padding:28px 40px 24px 40px; border-bottom:4px solid #1B4DB1;" mc:edit="header">
-        <a href="https://eventspacepro.com" style="text-decoration:none;"><img src="https://raw.githubusercontent.com/abiolawolaja/esp-social-media/main/email/esp-logo-email.png" width="180" alt="EventSpacePro" style="width:180px; height:auto; display:block; font-family:Arial, sans-serif; font-size:20px; font-weight:bold; color:#0A1F3C;"></a>
-        <p style="margin:10px 0 0 0; font-family:'Inter', Arial, sans-serif; font-size:13px; color:#3A4A63;">See the space before it's set.</p>
-      </td>
-    </tr>
-
-    <!-- HERO -->
-    <tr>
-      <td class="px font" style="padding:40px 40px 8px 40px;" mc:edit="hero">
-        <p style="margin:0 0 8px 0; font-family:'Inter', Arial, sans-serif; font-size:12px; font-weight:600; letter-spacing:1.2px; text-transform:uppercase; color:#1B4DB1;">This month at ESP</p>
-        <h1 class="h1" style="margin:0 0 16px 0; font-family:'Inter', Arial, sans-serif; font-size:30px; line-height:36px; font-weight:700; color:#0A1F3C;">Headline that names the outcome</h1>
-        <p style="margin:0 0 24px 0; font-family:'Inter', Arial, sans-serif; font-size:16px; line-height:26px; color:#3A4A63;">Hi *|FNAME|*,<br><br>One or two sentences, written to one person. Say what they can now do and why it saves them time on their next event.</p>
-      </td>
-    </tr>
-
-    <!-- HERO IMAGE (swap in a screenshot or render) -->
-    <tr>
-      <td class="px" style="padding:0 40px 32px 40px;" mc:edit="hero_image">
-        <img src="https://placehold.co/520x300/1B4DB1/FFFFFF?text=Layout+screenshot" width="520" alt="ESP floor plan layout" style="width:100%; max-width:520px; border-radius:8px;">
-      </td>
-    </tr>
-
-    <!-- PRIMARY BUTTON -->
-    <tr>
-      <td class="px" style="padding:0 40px 40px 40px;" mc:edit="cta">
-        <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-          <td style="background:#1B4DB1; border-radius:8px;">
-            <a href="https://eventspacepro.com" style="display:inline-block; padding:14px 28px; font-family:'Inter', Arial, sans-serif; font-size:15px; font-weight:600; color:#FFFFFF; text-decoration:none;">Early access now open</a>
-          </td>
+      <td class="px" bgcolor="#FFFFFF" style="background:#FFFFFF; padding:20px 32px; border-radius:18px; box-shadow:0 10px 28px rgba(27,45,120,0.12);" mc:edit="logo">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td><a href="https://eventspacepro.com" style="text-decoration:none;"><img src="https://raw.githubusercontent.com/abiolawolaja/esp-social-media/main/email/esp-logo-email.png" width="160" alt="EventSpacePro" style="width:160px; height:auto; display:block; font-family:Arial, sans-serif; font-size:20px; font-weight:bold; color:#0A1F3C;"></a></td>
+          <td class="tag" align="right" style="font-family:'Inter', Arial, sans-serif; font-size:13px; font-weight:600; color:#1B4DB1;">See the space before it's set.</td>
         </tr></table>
       </td>
     </tr>
 
-    <!-- DIVIDER -->
-    <tr><td class="px" style="padding:0 40px;"><div style="height:1px; background:#E3E8F1; line-height:1px; font-size:1px;">&nbsp;</div></td></tr>
-
-    <!-- TWO-COLUMN: TIP + STORY -->
+    <!-- HERO: Abi + speech cloud on the AI chat pattern. Change only the words in the cloud and the picture. -->
     <tr>
-      <td class="px" style="padding:32px 40px;">
+      <td>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+            <td class="stage" style="padding:20px 0 0 4px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+                <td class="abi" width="210" valign="bottom" style="width:210px; font-size:0; line-height:0;"><img class="abi-img" src="https://raw.githubusercontent.com/abiolawolaja/esp-social-media/main/email/assets/abi-wave.gif" width="210" alt="Abi, the ESP Assistant, waving hello" style="width:210px; height:auto; display:block;"></td>
+                <td class="puffs" width="26" valign="bottom" style="width:26px; padding-bottom:150px; font-size:0; line-height:0;"><!--[if !mso]><!--><div style="width:15px; height:15px; border-radius:8px; background:#FFFFFF; margin-left:9px; box-shadow:0 2px 6px rgba(27,45,120,0.25);"></div><div style="width:9px; height:9px; border-radius:5px; background:#FFFFFF; margin:3px 0 0 0; box-shadow:0 2px 6px rgba(27,45,120,0.25);"></div><!--<![endif]--></td>
+                <td valign="middle" style="padding-bottom:32px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;"><tr><td bgcolor="#FFFFFF" style="background:#FFFFFF; border-radius:24px; box-shadow:0 14px 34px rgba(27,45,120,0.18); padding:0;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                      <tr><td class="cloud-top" style="padding:15px 24px 14px 24px; border-bottom:2px solid #F2A93B; font-family:'Inter', Arial, sans-serif; font-size:12px; line-height:16px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#1B4DB1;" mc:edit="hero_label">This month at ESP</td></tr>
+                      <tr><td class="cloud" style="padding:20px 24px 26px 24px;" mc:edit="hero">
+                        <h1 class="cloud-h" style="margin:0; font-family:'Inter', Arial, sans-serif; font-size:30px; line-height:36px; font-weight:800; letter-spacing:-0.5px; color:#0A1F3C;">Headline that names the outcome</h1>
+                      </td></tr>
+                    </table>
+                  </td></tr></table>
+                </td>
+              </tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td class="shot" style="padding:0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate; background:#FFFFFF; border-radius:16px; box-shadow:0 14px 34px rgba(27,45,120,0.18);">
+                <tr><td style="padding:12px 16px 10px 16px; font-size:0; line-height:0;"><span style="display:inline-block; width:10px; height:10px; border-radius:5px; background:#1B4DB1;"></span><span style="display:inline-block; width:10px; height:10px; border-radius:5px; background:#7A3FE0; margin-left:6px;"></span><span style="display:inline-block; width:10px; height:10px; border-radius:5px; background:#F2A93B; margin-left:6px;"></span></td></tr>
+                <tr><td style="padding:0 8px 8px 8px;" mc:edit="hero_image"><img src="https://raw.githubusercontent.com/abiolawolaja/esp-social-media/main/email/assets/workspace-marquee.jpg" width="504" alt="The ESP workspace showing a full marquee event layout with round tables, dance floor, stage, band and DJ" style="width:100%; height:auto; display:block; border-radius:10px;"></td></tr>
+              </table>
+            </td>
+          </tr></table>
+        </td></tr></table>
+      </td>
+    </tr>
+    <tr><td height="18" style="height:18px; font-size:0; line-height:0;">&nbsp;</td></tr>
+    <!-- WHITE CARD -->
+    <tr><td bgcolor="#FFFFFF" style="background:#FFFFFF; border-radius:18px; box-shadow:0 10px 28px rgba(27,45,120,0.12);">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <!-- INTRO -->
+    <tr>
+      <td class="px" style="padding:28px 40px 20px 40px;" mc:edit="intro">
+        <p style="margin:0; font-family:'Inter', Arial, sans-serif; font-size:17px; line-height:28px; color:#3A4A63;"><strong style="color:#0A1F3C;">Hi *|FNAME|*,</strong><br><br>One or two sentences, written to one person. Say what they can now do and why it saves them time on their next event.</p>
+      </td>
+    </tr>
+
+    <!-- BUTTON -->
+    <tr>
+      <td class="px" style="padding:8px 40px 40px 40px;" mc:edit="cta">
+        <table role="presentation" class="btn" cellpadding="0" cellspacing="0" style="border-collapse:separate;"><tr>
+          <td class="btn-pill" align="center" bgcolor="#1B4DB1" style="background-color:#1B4DB1; border-radius:999px; box-shadow:0 10px 22px rgba(27,77,177,0.30);"><a href="https://eventspacepro.com" style="display:block; padding:17px 34px; font-family:'Inter', Arial, sans-serif; font-size:16px; line-height:20px; font-weight:700; color:#FFFFFF; text-decoration:none;">Early access now open<span class="btn-arrow" style="display:inline-block; padding-left:9px; padding-right:7px;">&rarr;</span></a></td>
+        </tr></table>
+      </td>
+    </tr>
+    </table>
+    </td></tr>
+    <tr><td height="18" style="height:18px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+    <!-- TWO BOXES: TIP + STORY -->
+    <tr>
+      <td style="padding:0;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-          <td class="col col-gap" width="50%" valign="top" style="padding-right:12px;" mc:edit="col_left">
-            <div style="background:#EEF2F8; border-radius:8px; padding:20px;">
-              <p style="margin:0 0 6px 0; font-family:'Inter', Arial, sans-serif; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#1B4DB1;">Quick tip</p>
-              <p style="margin:0 0 8px 0; font-family:'Inter', Arial, sans-serif; font-size:16px; font-weight:700; color:#0A1F3C;">Tip title</p>
+          <td class="col col-gap" width="50%" valign="top" style="padding-right:9px;" mc:edit="col_left">
+            <div style="background:#FFFFFF; border-top:5px solid #7A3FE0; border-radius:14px; padding:20px; box-shadow:0 10px 28px rgba(27,45,120,0.12);">
+              <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 12px 0;"><tr><td width="48" height="44" style="padding-right:10px;"><img src="https://raw.githubusercontent.com/abiolawolaja/esp-social-media/main/email/assets/abi-avatar.png" width="48" height="44" alt="Abi, the ESP AI assistant" style="width:48px; height:44px; display:block;"></td><td style="font-family:'Inter', Arial, sans-serif; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#6B2FD0;">Quick tip</td></tr></table>
+              <p style="margin:0 0 6px 0; font-family:'Inter', Arial, sans-serif; font-size:18px; line-height:24px; font-weight:700; color:#0A1F3C;">Tip title</p>
               <p style="margin:0; font-family:'Inter', Arial, sans-serif; font-size:14px; line-height:22px; color:#3A4A63;">One concrete thing to try in ESP this week, in two or three lines.</p>
             </div>
           </td>
-          <td class="col" width="50%" valign="top" style="padding-left:12px;" mc:edit="col_right">
-            <div style="background:#EEF2F8; border-radius:8px; padding:20px;">
-              <p style="margin:0 0 6px 0; font-family:'Inter', Arial, sans-serif; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#1B4DB1;">From the floor</p>
-              <p style="margin:0 0 8px 0; font-family:'Inter', Arial, sans-serif; font-size:16px; font-weight:700; color:#0A1F3C;">Planner or venue story</p>
+          <td class="col col-last" width="50%" valign="top" style="padding-left:9px;" mc:edit="col_right">
+            <div style="background:#FFFFFF; border-top:5px solid #F2A93B; border-radius:14px; padding:20px; box-shadow:0 10px 28px rgba(27,45,120,0.12);">
+              <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 12px 0;"><tr><td width="48" height="44" style="padding-right:10px;"><div style="width:44px; height:44px; border-radius:22px; background:#F2A93B; font-family:'Inter', Arial, sans-serif; font-size:22px; line-height:44px; text-align:center; color:#0A1F3C;">&#9733;</div></td><td style="font-family:'Inter', Arial, sans-serif; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#8A5200;">From the floor</td></tr></table>
+              <p style="margin:0 0 6px 0; font-family:'Inter', Arial, sans-serif; font-size:18px; line-height:24px; font-weight:700; color:#0A1F3C;">Planner or venue story</p>
               <p style="margin:0; font-family:'Inter', Arial, sans-serif; font-size:14px; line-height:22px; color:#3A4A63;">A short real example from a Lagos event: the brief, the layout, the result.</p>
             </div>
           </td>
         </tr></table>
       </td>
     </tr>
+    <tr><td height="18" style="height:18px; font-size:0; line-height:0;">&nbsp;</td></tr>
 
+    <!-- WHITE CARD -->
+    <tr><td bgcolor="#FFFFFF" style="background:#FFFFFF; border-radius:18px; box-shadow:0 10px 28px rgba(27,45,120,0.12);">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
     <!-- SIGN-OFF -->
     <tr>
-      <td class="px" style="padding:0 40px 40px 40px;" mc:edit="signoff">
-        <p style="margin:0; font-family:'Inter', Arial, sans-serif; font-size:15px; line-height:24px; color:#3A4A63;">Reply to this email any time. It comes straight to me.<br><br>Abi<br><span style="color:#8592A8; font-size:13px;">Founder, EventSpacePro</span></p>
+      <td class="px" style="padding:30px 40px 32px 40px;" mc:edit="signoff">
+        <p style="margin:0; font-family:'Inter', Arial, sans-serif; font-size:16px; line-height:25px; color:#3A4A63;">Reply to this email any time. It comes straight to me.<br><br><strong style="color:#0A1F3C; font-size:17px;">Abiola</strong><br><span style="color:#5F6E87; font-size:13px;">Founder &amp; CEO, EventSpacePro</span></p>
       </td>
     </tr>
-
+    </table>
+    </td></tr>
+    <tr><td height="18" style="height:18px; font-size:0; line-height:0;">&nbsp;</td></tr>
     <!-- FOOTER -->
     <tr>
-      <td class="px" style="background:#0A1F3C; padding:28px 40px;" mc:edit="footer">
-        <p style="margin:0 0 10px 0; font-family:'Inter', Arial, sans-serif; font-size:13px; line-height:20px; color:#B9C7E0;">
-          <a href="https://www.instagram.com/" style="color:#FFFFFF; text-decoration:none; font-weight:600;">Instagram</a> &nbsp;·&nbsp;
-          <a href="https://www.tiktok.com/" style="color:#FFFFFF; text-decoration:none; font-weight:600;">TikTok</a> &nbsp;·&nbsp;
-          <a href="https://www.facebook.com/" style="color:#FFFFFF; text-decoration:none; font-weight:600;">Facebook</a>
-        </p>
-        <p style="margin:0 0 10px 0; font-family:'Inter', Arial, sans-serif; font-size:12px; line-height:18px; color:#8FA0BF;">EventSpacePro is a product of AB Imaging Concepts, Lagos.<br>*|LIST:ADDRESSLINE|*</p>
-        <p style="margin:0; font-family:'Inter', Arial, sans-serif; font-size:12px; line-height:18px; color:#8FA0BF;">You're getting this because you signed up at eventspacepro.com.<br>
-          <a href="*|UPDATE_PROFILE|*" style="color:#B9C7E0;">Update preferences</a> &nbsp;·&nbsp; <a href="*|UNSUB|*" style="color:#B9C7E0;">Unsubscribe</a> &nbsp;·&nbsp; <a href="*|ARCHIVE|*" style="color:#B9C7E0;">View in browser</a></p>
+      <td class="px" bgcolor="#0A1F3C" style="background-color:#0A1F3C; padding:30px 40px 32px 40px; border-radius:18px;" mc:edit="footer">
+        <p style="margin:0 0 6px 0; font-family:'Inter', Arial, sans-serif; font-size:20px; line-height:26px; font-weight:700; color:#FFFFFF;">See the space before it's set.</p>
+        <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 10px -10px;"><tr>
+          <td width="44" style="width:44px; padding-right:4px;"><a href="https://instagram.com/eventspacepro" target="_blank" title="Instagram" style="text-decoration:none; color:#FFFFFF;"><img src="https://raw.githubusercontent.com/abiolawolaja/esp-social-media/main/email/assets/icon-instagram.png" width="44" height="44" alt="Instagram" style="width:44px; height:44px; display:block; font-family:Arial, sans-serif; font-size:10px; color:#FFFFFF;"></a></td>
+          <td width="44" style="width:44px; padding-right:4px;"><a href="https://tiktok.com/@eventspacepro" target="_blank" title="TikTok" style="text-decoration:none; color:#FFFFFF;"><img src="https://raw.githubusercontent.com/abiolawolaja/esp-social-media/main/email/assets/icon-tiktok.png" width="44" height="44" alt="TikTok" style="width:44px; height:44px; display:block; font-family:Arial, sans-serif; font-size:10px; color:#FFFFFF;"></a></td>
+          <td width="44" style="width:44px; padding-right:4px;"><a href="https://facebook.com/1320475881140251" target="_blank" title="Facebook" style="text-decoration:none; color:#FFFFFF;"><img src="https://raw.githubusercontent.com/abiolawolaja/esp-social-media/main/email/assets/icon-facebook.png" width="44" height="44" alt="Facebook" style="width:44px; height:44px; display:block; font-family:Arial, sans-serif; font-size:10px; color:#FFFFFF;"></a></td>
+        </tr></table>
+        <p style="margin:0 0 10px 0; font-family:'Inter', Arial, sans-serif; font-size:12px; line-height:18px; color:#A3B2CE;">EventSpacePro is a product of AB Imaging Concepts, Lagos.</p>
+        <p style="margin:0; font-family:'Inter', Arial, sans-serif; font-size:12px; line-height:18px; color:#A3B2CE;">You're getting this because you signed up at eventspacepro.com.<br>
+          <a href="*|UPDATE_PROFILE|*" style="color:#D3DDF0;">Update preferences</a> &nbsp;·&nbsp; <a href="*|UNSUB|*" style="color:#D3DDF0;">Unsubscribe</a> &nbsp;·&nbsp; <a href="*|ARCHIVE|*" style="color:#D3DDF0;">View in browser</a></p>
       </td>
     </tr>
 
   </table>
-
 </td></tr>
 </table>
 </body>
